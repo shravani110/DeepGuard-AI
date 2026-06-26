@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeepGuard AI — Enterprise-grade multi-modal fraud prevention. Detect AI voice cloning and deepfake identity fraud in real time using advanced neural forensics.">
+  <title>DeepGuard AI | Multi-Modal Fraud Prevention System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ CANVAS BG ═══════════════════════════════════ -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════ NAVBAR ═══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" aria-label="DeepGuard AI Home">
+        <div class="nav-logo-ring" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#shield-grad)" stroke-width="2"/>
+            <path d="M20 6 L32 12 L32 22 C32 28 26 33 20 35 C14 33 8 28 8 22 L8 12 Z" fill="url(#shield-fill)" stroke="url(#shield-grad)" stroke-width="1.5"/>
+            <path d="M15 20 L19 24 L26 16" stroke="#00f5ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shield-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5ff"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+              <linearGradient id="shield-fill" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.08"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="nav-brand-text">Deep<span class="brand-accent">Guard</span> <span class="brand-ai">AI</span></span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#features" class="nav-link">Capabilities</a>
+        <a href="#studio" class="nav-link">Analysis Studio</a>
+        <a href="#about" class="nav-link">About</a>
+      </div>
+
+      <div class="nav-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">System Online</span>
+      </div>
+
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════ HERO ════════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-labelledby="hero-heading">
+    <div class="hero-inner">
+
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        AI Forensics Platform · v2.4
+      </div>
+
+      <h1 class="hero-title" id="hero-heading">
+        <span class="hero-line-1">Detect. Defend.</span>
+        <span class="hero-line-2">Neutralize <span class="hero-accent">AI Fraud.</span></span>
+      </h1>
+
+      <p class="hero-sub">
+        Enterprise-grade multi-modal detection engine that identifies AI voice cloning
+        and synthetic deepfake identities before they breach your financial infrastructure.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#studio" class="btn-primary" id="hero-cta-analyze">
+          <span class="btn-icon" aria-hidden="true">⚡</span>
+          Launch Analysis Studio
+        </a>
+        <a href="#features" class="btn-ghost">
+          Explore Capabilities
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="hero-stats" aria-label="Platform statistics">
+        <div class="stat-item">
+          <span class="stat-num" data-target="98.7">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">Detection Accuracy</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="2.3">0</span><span class="stat-unit">s</span>
+          <span class="stat-label">Avg. Analysis Time</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="12">0</span><span class="stat-unit">+</span>
+          <span class="stat-label">Threat Vectors</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FEATURES ═════════════════════════════════════ -->
+  <section class="features" id="features" aria-labelledby="features-heading">
+    <div class="section-inner">
+      <div class="section-label">Core Capabilities</div>
+      <h2 class="section-title" id="features-heading">Neural Forensics Suite</h2>
+      <p class="section-sub">Two battle-tested detection engines work in concert to identify synthetic media threats across your entire attack surface.</p>
+
+      <div class="feature-grid">
+
+        <article class="feature-card" id="feat-voice" aria-labelledby="feat-voice-title">
+          <div class="feature-card-glow" aria-hidden="true"></div>
+          <div class="feature-icon-wrap">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" stroke="url(#vc-grad)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <rect x="18" y="12" width="12" height="20" rx="6" fill="url(#vc-fill)" stroke="url(#vc-grad)" stroke-width="1.5"/>
+              <path d="M12 26 C12 33 36 33 36 26" stroke="url(#vc-grad)" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <line x1="24" y1="34" x2="24" y2="38" stroke="url(#vc-grad)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="19" y1="38" x2="29" y2="38" stroke="url(#vc-grad)" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="vc-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00f5ff"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+                <linearGradient id="vc-fill" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.2"/>
+                  <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.1"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="feature-title" id="feat-voice-title">Voice Clone Detection</h3>
+          <p class="feature-desc">Scans audio recordings for spectral artifacts, unnatural pitch coherence, and GAN-generated vocal patterns characteristic of AI voice synthesis tools.</p>
+          <ul class="feature-tags">
+            <li>Mel-Spectrogram Analysis</li>
+            <li>MFCC Fingerprinting</li>
+            <li>Temporal Coherence Check</li>
+          </ul>
+        </article>
+
+        <article class="feature-card feature-card--center" id="feat-deepfake" aria-labelledby="feat-deepfake-title">
+          <div class="feature-card-glow feature-card-glow--purple" aria-hidden="true"></div>
+          <div class="feature-icon-wrap">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" stroke="url(#df-grad)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <rect x="8" y="10" width="32" height="28" rx="4" fill="url(#df-fill)" stroke="url(#df-grad)" stroke-width="1.5"/>
+              <circle cx="24" cy="22" r="6" stroke="url(#df-grad)" stroke-width="1.5" fill="none"/>
+              <path d="M8 30 L16 22 L24 28 L30 22 L40 30" stroke="url(#df-grad)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <defs>
+                <linearGradient id="df-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7c3aed"/>
+                  <stop offset="100%" stop-color="#00f5ff"/>
+                </linearGradient>
+                <linearGradient id="df-fill" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.15"/>
+                  <stop offset="100%" stop-color="#00f5ff" stop-opacity="0.05"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="feature-title" id="feat-deepfake-title">Deepfake Image Forensics</h3>
+          <p class="feature-desc">Identifies GAN-synthesized faces, facial-swap artifacts, boundary inconsistencies, and unnatural texture patterns using Grad-CAM heatmap visualization.</p>
+          <ul class="feature-tags">
+            <li>Grad-CAM Heatmaps</li>
+            <li>EfficientNet Backbone</li>
+            <li>Texture Artifact Detection</li>
+          </ul>
+        </article>
+
+        <article class="feature-card" id="feat-realtime" aria-labelledby="feat-realtime-title">
+          <div class="feature-card-glow" aria-hidden="true"></div>
+          <div class="feature-icon-wrap">
+            <svg class="feature-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" stroke="url(#rt-grad)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="24" cy="24" r="4" fill="url(#rt-grad)"/>
+              <circle cx="24" cy="24" r="10" stroke="url(#rt-grad)" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/>
+              <circle cx="24" cy="24" r="16" stroke="url(#rt-grad)" stroke-width="1" fill="none" stroke-dasharray="2 3" opacity="0.5"/>
+              <defs>
+                <linearGradient id="rt-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00e676"/>
+                  <stop offset="100%" stop-color="#00f5ff"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="feature-title" id="feat-realtime-title">Real-Time Threat Scoring</h3>
+          <p class="feature-desc">Generates a comprehensive forensic threat report in under 3 seconds, including confidence scores, risk levels, and granular anomaly notes for audit trails.</p>
+          <ul class="feature-tags">
+            <li>Sub-3s Inference</li>
+            <li>Risk Level Classification</li>
+            <li>Audit-Ready Reports</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ ANALYSIS STUDIO ══════════════════════════════ -->
+  <section class="studio" id="studio" aria-labelledby="studio-heading">
+    <div class="section-inner">
+      <div class="section-label">Interactive Demo</div>
+      <h2 class="section-title" id="studio-heading">Analysis Studio</h2>
+      <p class="section-sub">Upload a voice recording or image. The neural forensics engine will analyze it and return a detailed threat assessment.</p>
+
+      <div class="studio-panel">
+        <div class="studio-panel-header">
+          <div class="panel-header-glow" aria-hidden="true"></div>
+          <div class="panel-tabs" role="tablist" aria-label="Analysis type">
+            <button class="panel-tab active" id="tab-audio" role="tab" aria-selected="true" aria-controls="audio-tab" data-tab="audio">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="12" rx="3"/>
+                <path d="M5 10 C5 15 19 15 19 10"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+              </svg>
+              Voice / Audio Analysis
+            </button>
+            <button class="panel-tab" id="tab-image" role="tab" aria-selected="false" aria-controls="image-tab" data-tab="image">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="M3 15 L8 10 L13 14 L17 10 L21 14"/>
+              </svg>
+              Image Forensics
+            </button>
+          </div>
+          <div class="panel-scan-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="studio-body">
+
+          <!-- AUDIO TAB -->
+          <div class="tab-content active" id="audio-tab" role="tabpanel" aria-labelledby="tab-audio">
+            <p class="tab-desc">Upload a voice recording to scan for AI voice-cloning artifacts used in wire-transfer authorization fraud.</p>
+            <form id="audio-form" class="upload-form" data-media-type="audio" novalidate>
+              <div class="dropzone" id="audio-dropzone" tabindex="0" role="button" aria-label="Upload audio file — click or drag and drop">
+                <input type="file" id="audio-input" name="file" accept=".wav,.mp3,.flac,.ogg,.m4a" hidden aria-hidden="true">
+                <div class="dropzone-content">
+                  <div class="dropzone-icon-wrap">
+                    <svg class="dz-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <circle cx="32" cy="32" r="30" stroke="url(#dz-a-grad)" stroke-width="1.5" stroke-dasharray="5 4" class="dz-ring"/>
+                      <rect x="24" y="14" width="16" height="28" rx="8" fill="url(#dz-a-fill)" stroke="url(#dz-a-grad)" stroke-width="1.5"/>
+                      <path d="M16 34 C16 44 48 44 48 34" stroke="url(#dz-a-grad)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      <line x1="32" y1="46" x2="32" y2="52" stroke="url(#dz-a-grad)" stroke-width="2" stroke-linecap="round"/>
+                      <line x1="24" y1="52" x2="40" y2="52" stroke="url(#dz-a-grad)" stroke-width="2" stroke-linecap="round"/>
+                      <defs>
+                        <linearGradient id="dz-a-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#00f5ff"/>
+                          <stop offset="100%" stop-color="#7c3aed"/>
+                        </linearGradient>
+                        <linearGradient id="dz-a-fill" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.15"/>
+                          <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.08"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="dz-pulse" aria-hidden="true"></div>
+                  </div>
+                  <p class="dz-main-text">Drag &amp; drop an audio file here</p>
+                  <p class="dz-sub-text">or <span class="browse-link">browse to upload</span></p>
+                  <p class="dz-hint">WAV · MP3 · FLAC · OGG · M4A &nbsp;·&nbsp; Max 100MB</p>
+                  <p class="file-name-display" id="audio-filename" aria-live="polite"></p>
+                </div>
+              </div>
+              <button type="submit" class="analyze-btn" id="audio-submit-btn">
+                <span class="analyze-btn-content">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21 L16.65 16.65"/></svg>
+                  Analyze Voice Sample
+                </span>
+                <span class="analyze-btn-scan" aria-hidden="true"></span>
+              </button>
+            </form>
+          </div>
+
+          <!-- IMAGE TAB -->
+          <div class="tab-content" id="image-tab" role="tabpanel" aria-labelledby="tab-image">
+            <p class="tab-desc">Upload an image to scan for deepfake manipulation used in synthetic identity fraud.</p>
+            <form id="image-form" class="upload-form" data-media-type="image" novalidate>
+              <div class="dropzone" id="image-dropzone" tabindex="0" role="button" aria-label="Upload image file — click or drag and drop">
+                <input type="file" id="image-input" name="file" accept=".jpg,.jpeg,.png,.bmp,.webp" hidden aria-hidden="true">
+                <div class="dropzone-content">
+                  <div class="dropzone-icon-wrap">
+                    <svg class="dz-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <circle cx="32" cy="32" r="30" stroke="url(#dz-i-grad)" stroke-width="1.5" stroke-dasharray="5 4" class="dz-ring"/>
+                      <rect x="8" y="16" width="48" height="36" rx="5" fill="url(#dz-i-fill)" stroke="url(#dz-i-grad)" stroke-width="1.5"/>
+                      <circle cx="22" cy="28" r="5" stroke="url(#dz-i-grad)" stroke-width="1.5" fill="none"/>
+                      <path d="M8 40 L20 28 L30 36 L38 28 L56 40" stroke="url(#dz-i-grad)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                      <defs>
+                        <linearGradient id="dz-i-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#7c3aed"/>
+                          <stop offset="100%" stop-color="#00f5ff"/>
+                        </linearGradient>
+                        <linearGradient id="dz-i-fill" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.12"/>
+                          <stop offset="100%" stop-color="#00f5ff" stop-opacity="0.06"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="dz-pulse" aria-hidden="true"></div>
+                  </div>
+                  <p class="dz-main-text">Drag &amp; drop an image here</p>
+                  <p class="dz-sub-text">or <span class="browse-link">browse to upload</span></p>
+                  <p class="dz-hint">JPG · PNG · BMP · WEBP &nbsp;·&nbsp; Max 100MB</p>
+                  <p class="file-name-display" id="image-filename" aria-live="polite"></p>
+                </div>
+              </div>
+              <button type="submit" class="analyze-btn analyze-btn--purple" id="image-submit-btn">
+                <span class="analyze-btn-content">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21 L16.65 16.65"/></svg>
+                  Analyze Image
+                </span>
+                <span class="analyze-btn-scan" aria-hidden="true"></span>
+              </button>
+            </form>
+          </div>
+
+          <!-- LOADING OVERLAY -->
+          <div class="loading-overlay" id="loading-overlay" aria-live="polite" aria-label="Analyzing in progress">
+            <div class="loading-inner">
+              <div class="neural-spinner" aria-hidden="true">
+                <div class="ns-ring ns-ring-1"></div>
+                <div class="ns-ring ns-ring-2"></div>
+                <div class="ns-ring ns-ring-3"></div>
+                <div class="ns-core"></div>
+              </div>
+              <p class="loading-title">Neural Engine Running</p>
+              <p class="loading-sub" id="loading-step">Initializing forensic pipeline...</p>
+            </div>
+          </div>
+
+          <!-- FORENSIC REPORT -->
+          <div class="report-card" id="report-card" aria-live="polite">
+            <div class="report-header">
+              <div class="report-header-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <h2 class="report-title">Forensic Threat Report</h2>
+                <p class="report-subtitle">Neural analysis complete — review findings below</p>
+              </div>
+            </div>
+
+            <div class="report-grid">
+              <div class="report-media-col">
+                <div class="report-media-frame">
+                  <img id="report-image-preview" class="report-img" alt="Analyzed media preview" hidden>
+                  <img id="report-heatmap" class="report-img heatmap-img" alt="Grad-CAM activation heatmap" hidden>
+                  <div id="report-audio-icon" class="audio-placeholder" hidden>
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <circle cx="32" cy="32" r="30" fill="rgba(0,245,255,0.05)" stroke="rgba(0,245,255,0.3)" stroke-width="1.5"/>
+                      <rect x="24" y="14" width="16" height="28" rx="8" fill="rgba(0,245,255,0.1)" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+                      <path d="M16 34 C16 44 48 44 48 34" stroke="rgba(0,245,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                      <line x1="32" y1="46" x2="32" y2="52" stroke="rgba(0,245,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Audio Analysis</span>
+                  </div>
+                  <div class="media-overlay-grid" aria-hidden="true"></div>
+                </div>
+                <div class="heatmap-legend" id="heatmap-legend" hidden>
+                  <span class="legend-label">Grad-CAM Heatmap</span>
+                  <div class="legend-scale">
+                    <span>Low</span>
+                    <div class="legend-bar"></div>
+                    <span>High</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="report-details-col">
+                <div class="verdict-banner" id="verdict-banner">
+                  <div class="verdict-icon" id="verdict-icon" aria-hidden="true">
+                    <svg id="verdict-icon-safe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" hidden><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <svg id="verdict-icon-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" hidden><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                  </div>
+                  <span id="verdict-text" class="verdict-text">PENDING</span>
+                </div>
+
+                <div class="metrics-grid">
+                  <div class="metric-card">
+                    <span class="metric-label">Confidence Score</span>
+                    <div class="confidence-track">
+                      <div class="confidence-fill" id="confidence-bar-fill"></div>
+                    </div>
+                    <span class="metric-value" id="confidence-value">--%</span>
+                  </div>
+
+                  <div class="metric-card">
+                    <span class="metric-label">Risk Level</span>
+                    <span class="metric-value risk-badge" id="risk-value">--</span>
+                  </div>
+                </div>
+
+                <div class="anomaly-section">
+                  <div class="anomaly-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span>Anomaly Notes</span>
+                  </div>
+                  <ul id="anomaly-list" class="anomaly-list" aria-label="Detected anomalies"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ERROR BANNER -->
+          <div class="error-banner" id="error-banner" hidden role="alert"></div>
+
+        </div><!-- /.studio-body -->
+      </div><!-- /.studio-panel -->
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ ABOUT STRIP ══════════════════════════════════ -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="section-inner about-inner">
+      <div class="about-text">
+        <div class="section-label">About</div>
+        <h2 class="section-title about-title" id="about-heading">Built for the Adversarial AI Era</h2>
+        <p class="about-desc">DeepGuard AI is a demonstration platform showcasing how modern deep learning can be turned against AI-generated fraud. Financial institutions face an unprecedented wave of synthetic identity attacks — voice clones authorizing wire transfers, deepfake IDs passing KYC checks. DeepGuard fights back.</p>
+        <div class="about-badges">
+          <span class="about-badge">🔬 Research Demo</span>
+          <span class="about-badge">🧠 Neural Forensics</span>
+          <span class="about-badge">🔒 Financial Security</span>
+        </div>
+      </div>
+      <div class="about-visual" aria-hidden="true">
+        <div class="av-ring av-ring-1"></div>
+        <div class="av-ring av-ring-2"></div>
+        <div class="av-ring av-ring-3"></div>
+        <div class="av-core">
+          <svg viewBox="0 0 60 60" fill="none">
+            <path d="M30 8 L46 16 L46 32 C46 40 38 46 30 50 C22 46 14 40 14 32 L14 16 Z" fill="url(#av-fill)" stroke="url(#av-stroke)" stroke-width="1.5"/>
+            <path d="M22 30 L27 35 L38 24" stroke="#00f5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="av-fill" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.08"/>
+              </linearGradient>
+              <linearGradient id="av-stroke" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5ff"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-text">Deep<span class="brand-accent">Guard</span> <span class="brand-ai">AI</span></span>
+        <p class="footer-tagline">Multi-Modal Fraud Prevention &amp; Synthetic Media Detection</p>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-badge">🔬 Demonstration Build</span>
+        <span class="footer-divider" aria-hidden="true">·</span>
+        <span class="footer-note">Predictions come from trained PyTorch models (ResNet18 / CNN) on limited demo datasets — not production-grade accuracy</span>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 DeepGuard AI — All rights reserved</p>
+        <div class="footer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          System Operational
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
